@@ -1,0 +1,6 @@
+{
+  "name": "Braz Cell - Celulares, Informática e Assistência Técnica",
+  "description": "Loja de celulares novos e seminovos, notebooks, PCs, tablets, acessórios e assistência técnica especializada em Porto Nacional, TO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Produto do catálogo da Braz Cell com ficha técnica completa",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": {
+          "type": "string",
+          "enum": ["Celulares", "Notebooks", "PCs", "Tablets", "Acessórios"]
+        },
+        "condition": {
+          "type": "string",
+          "enum": ["Novo", "Seminovo"]
+        },
+        "price": { "type": "number", "description": "Preço em BRL" },
+        "stockStatus": {
+          "type": "string",
+          "enum": ["Em estoque", "Sob consulta", "Esgotado"]
+        },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "shortDescription": { "type": "string", "maxLength": 280 },
+        "fullDescription": { "type": "string", "maxLength": 3000 },
+        "specs": { "$ref": "#/entities/ProductSpecs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "brand",
+        "category",
+        "condition",
+        "price",
+        "stockStatus",
+        "featured",
+        "published",
+        "imageUrl",
+        "shortDescription",
+        "fullDescription",
+        "specs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductSpecs": {
+      "title": "ProductSpecs",
+      "description": "Ficha técnica estruturada do produto",
+      "type": "object",
+      "properties": {
+        "storage": { "type": "string", "maxLength": 120 },
+        "ram": { "type": "string", "maxLength": 120 },
+        "processor": { "type": "string", "maxLength": 120 },
+        "screen": { "type": "string", "maxLength": 120 },
+        "cameraVideo": { "type": "string", "maxLength": 200 },
+        "batteryPower": { "type": "string", "maxLength": 200 },
+        "color": { "type": "string", "maxLength": 80 },
+        "warranty": { "type": "string", "maxLength": 120 },
+        "includedItems": { "type": "string", "maxLength": 400 }
+      },
+      "required": [
+        "storage",
+        "ram",
+        "processor",
+        "screen",
+        "cameraVideo",
+        "batteryPower",
+        "color",
+        "warranty",
+        "includedItems"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurações públicas da loja editáveis pelo painel",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[0-9]{10,15}$"
+        },
+        "phoneDisplay": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "landline": { "type": "string", "maxLength": 30 },
+        "instagramHandle": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 220 },
+        "hoursWeekday": { "type": "string", "maxLength": 120 },
+        "hoursSaturday": { "type": "string", "maxLength": 120 },
+        "hoursSunday": { "type": "string", "maxLength": 80 },
+        "pickupHours": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "whatsappNumber",
+        "phoneDisplay",
+        "landline",
+        "instagramHandle",
+        "address",
+        "hoursWeekday",
+        "hoursSaturday",
+        "hoursSunday",
+        "pickupHours",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Lojista ou proprietário autorizado a gerir a loja",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "addedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BootstrapState": {
+      "title": "BootstrapState",
+      "description": "Controle de transferência definitiva de propriedade e revogação do desenvolvedor",
+      "type": "object",
+      "properties": {
+        "revoked": { "type": "boolean" },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["revoked", "ownerUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo de produtos da Braz Cell (leitura pública apenas de itens publicados; escrita exclusiva de administradores verificados)"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Documento único /settings/store com dados públicos de contato, endereço e horários da Braz Cell"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Lista isolada de administradores e proprietários autorizados"
+    },
+    "/system/{systemId}": {
+      "schema": { "$ref": "#/entities/BootstrapState" },
+      "description": "Documento único /system/bootstrap que registra a revogação irreversível do acesso inicial de desenvolvedor"
+    }
+  }
+}
